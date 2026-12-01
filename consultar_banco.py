@@ -12,17 +12,11 @@ Como rodar (depois de rodar criar_banco.py):
 import sqlite3
 from pathlib import Path
 
+# A função formatar_preco agora fica em modelos.py e é reaproveitada.
+from modelos import formatar_preco
+
 PASTA_DO_PROJETO = Path(__file__).parent
 CAMINHO_BANCO = PASTA_DO_PROJETO / "system_fpv.db"
-
-
-def formatar_preco(valor):
-    """Transforma 1500.0 em 'R$ 1.500,00' (padrão brasileiro)."""
-    # Primeiro formata no padrão americano (1,500.00) e depois troca
-    # os separadores. O "X" é um caractere temporário para a troca.
-    texto = f"{valor:,.2f}"
-    texto = texto.replace(",", "X").replace(".", ",").replace("X", ".")
-    return f"R$ {texto}"
 
 
 def mostrar_resumo(cursor):
